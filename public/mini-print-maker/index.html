@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; img-src 'self' data: blob: file:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; font-src 'self' file:; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Mini print maker · Mythorath</title>
+<meta name="description" content="Fit 2, 4 or 6 photos on a 4 × 6 print and catch awkward crops before ordering.">
+<meta property="og:title" content="Mini print maker · Mythorath">
+<meta property="og:description" content="Fit 2, 4 or 6 photos on a 4 × 6 print and catch awkward crops before ordering.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://mythorath.com/mini-print-maker/"><meta property="og:url" content="https://mythorath.com/mini-print-maker/">
+<link rel="icon" type="image/svg+xml" href="../assets/spark.svg">
+<link rel="stylesheet" href="../layout.css">
+<link rel="stylesheet" href="style.css"><script defer src="../vendor/fflate-0.8.2.js"></script><script defer src="tool.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="mh-top"><div class="mh-wrap mh-row">
+  <a class="mh-logo" href="../index.html"><img src="../assets/spark.svg" alt="" width="32" height="32">mythorath</a>
+  <div class="mh-links" role="navigation" aria-label="Main">
+    <a href="../index.html#tools">All tools</a><a href="../about/index.html">About</a><a href="../privacy/index.html">Privacy</a>
+  </div>
+</div></div>
+<main id="main" class="mh-wrap mh-app">
+<div class="mh-trail"><a href="../index.html#tools">← All tools</a>
+      <span>Photos</span></div><svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="spark" viewBox="0 0 40 40"><path stroke="currentColor" stroke-width="7" d="M20 0v40M0 20h40M6 6l28 28M34 6 6 34"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+  <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-4 3 2 4-5 5 5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2L12 12.5V13m0 3v.1"/></symbol>
+</svg>
+<section class="maker" aria-label="Photo sheet maker">
+  <div class="controls">
+    <div class="spread"><div class="kicker"><span></span> 4 × 6 sheets</div><button id="guide" class="quiet"><svg class="icon" aria-hidden="true"><use href="#help"/></svg> How to print</button></div>
+    <h1>Mini print maker<span>.</span></h1>
+    <p class="intro">Turn a whole album into 4 × 6 inch photo sheets. Print them anywhere, then cut out your minis.</p>
+    <fieldset id="options">
+      <legend>Choose a layout</legend>
+      <div class="choices" role="group" aria-label="Photos per print">
+        <button data-count="2" aria-pressed="false"><i class="pair"></i><span><b>2 photos</b>3 × 4 in</span></button>
+        <button data-count="4" aria-pressed="true"><i class="four"></i><span><b>4 photos</b>2 × 3 in</span></button>
+        <button data-count="6" aria-pressed="false"><i class="six"></i><span><b>6 photos</b>2 × 2 in</span></button>
+      </div>
+      <input id="files" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
+      <div id="drop">
+        <button id="pick" class="primary"><svg class="icon" aria-hidden="true"><use href="#photo"/></svg> Choose photos</button>
+        <div>or drop JPG, PNG or WebP files here</div>
+      </div>
+      <div id="loaded" hidden>
+        <div class="spread"><strong id="totals"></strong><div><button class="link" id="add">+ Add</button> <button class="link" id="clear">Clear</button></div></div>
+        <div class="fields"><label>Arrange by<select id="order"><option value="initial">Selection order</option><option value="filename">File name</option><option value="date">File modified date</option></select></label>
+        <label>Default fit<select id="fit"><option value="fill">Fill each slot</option><option value="fit">Keep whole photo</option></select></label></div>
+        <label class="toggle"><input type="checkbox" id="turn" checked> Turn photos to fit after cutting</label>
+        <label class="toggle"><input type="checkbox" id="borders"> Add thin white borders</label>
+        <div class="spread summary"><span id="flags"></span><button class="link" id="review">Review</button></div>
+        <div id="parts" hidden><label>For large albums, save 25 sheets at a time<select id="range"></select></label><button id="part" class="link">Save selected range</button></div>
+        <div class="buttons"><button class="primary" id="zip" disabled><svg class="icon" aria-hidden="true"><use href="#download"/></svg> Save all as ZIP</button><button class="secondary" id="save" disabled>Save sheet JPG</button></div>
+      </div>
+    </fieldset>
+    <p id="progress" role="status"></p>
+    <div id="notice" role="alert"></div>
+    <div class="privacy"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg> Your photos stay on this device.</div>
+    <noscript>This tool needs JavaScript to arrange photos in your browser.</noscript>
+  </div>
+  <div class="worktop" id="board">
+    <div class="spread toolbar"><span id="previewLabel">Sample sheet</span><span>4 × 6 in</span></div>
+    <div class="paper-wrap">
+      <div id="demo" class="paper sample" aria-label="Example sheet with four photos">
+        <img src="../assets/demo3.jpg" alt="Orange van at the dunes"><img src="../assets/demo2.jpg" alt="Canoes on a mountain lake">
+        <img src="../assets/demo0.jpg" alt="Balloons at sunrise"><img src="../assets/demo4.jpg" alt="California poppies">
+        <img src="../assets/demo2.jpg" alt="" hidden><img src="../assets/demo3.jpg" alt="" hidden>
+      </div>
+      <div id="sheet" class="paper" aria-label="Select a photo to adjust it" hidden></div>
+    </div>
+    <div id="sampleInfo">4 mini prints &nbsp;·&nbsp; 2 × 3 in each</div>
+    <nav id="pages" aria-label="Sheet navigation" hidden>
+      <button id="prev" aria-label="Previous sheet"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+      <label>Sheet <input type="number" id="page" min="1" value="1"> of <span id="total">1</span></label>
+      <button id="nextPage" aria-label="Next sheet"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+    </nav>
+  </div>
+</section>
+<section id="tips">
+<h2>From screen to scrapbook</h2>
+<div class="steps">
+  <article><b>01</b><h3>Check the crops</h3><p>Tap any photo to adjust it. Review flags for possible repeats, soft prints and tight crops. Sideways photos turn upright when you cut them out.</p></article>
+  <article><b>02</b><h3>Save your sheets</h3><p>Unzip the numbered JPGs before ordering. Each is 1200 × 1800 pixels. Save just the current sheet for a test print.</p></article>
+  <article><b>03</b><h3>Print at 4 × 6 inches</h3><p>Choose standard 4 × 6 at your lab and check the edges in its preview. At home use 4 × 6 paper and actual size. Printing costs are separate.</p></article>
+</div>
+</section>
+<div class="credits"><details><summary>Photo credits</summary><p>Sample images under the <a href="https://unsplash.com/license">Unsplash License</a> by <a href="https://unsplash.com/photos/orange-minivan-on-desert-C0jolb5ay0c">Daniel Thiele</a>, <a href="https://unsplash.com/photos/canoes-float-on-a-turquoise-lake-with-mountains-_DByOoqqb4g">Anil Baki Durmus</a>, <a href="https://unsplash.com/photos/colorful-hot-air-balloons-preparing-for-flight-at-sunrise-6zI8OfblHlQ">Tommaso Ubezio</a> and <a href="https://unsplash.com/photos/field-of-orange-poppies-under-a-blue-sky-JJjrtdIAJzM">T Dritz</a>.</p></details></div>
+
+<dialog id="editor" aria-labelledby="editTitle">
+  <div class="spread"><h2 id="editTitle">Adjust photo</h2><button class="quiet" id="exit" aria-label="Close">✕</button></div>
+  <p id="filename"></p>
+  <div id="zoom"><canvas width="600" height="900" id="crop"></canvas></div>
+  <p id="reason"></p>
+  <label id="shiftLabel">Crop position<input type="range" id="shift" min="0" max="100" value="50"></label>
+  <label class="toggle"><input type="checkbox" id="keep"> Keep whole photo</label>
+  <div class="spread"><button class="link" id="remove">Remove photo</button><button class="primary" id="done">Done</button></div>
+</dialog>
+
+      <noscript>Please enable JavaScript to use this tool locally.</noscript>
+</main>
+<div class="mh-wrap">
+<div class="mh-more"><strong>More tools</strong><a href="../screenshot-stitcher/index.html">Screenshot stitcher</a> <a href="../chore-planner/index.html">Chore planner</a> <a href="../classroom-kit/index.html">Classroom name kit</a> <a href="../cut-planner/index.html">Lumber cut planner</a></div>
+<div class="mh-foot" role="contentinfo"><span>Mythorath <span aria-hidden="true">✳</span> Free tools for everyday jobs.</span>
+<div class="mh-links"><a href="../about/index.html">About</a><a href="../privacy/index.html">Privacy</a><a href="../terms/index.html">Terms</a></div></div>
+</div>
+</body>
+</html>

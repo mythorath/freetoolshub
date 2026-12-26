@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; img-src 'self' data: blob: file:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; font-src 'self' file:; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Classroom name kit · Mythorath</title>
+<meta name="description" content="Turn a list of names into desk tents, labels, badges and tracing strips.">
+<meta property="og:title" content="Classroom name kit · Mythorath">
+<meta property="og:description" content="Turn a list of names into desk tents, labels, badges and tracing strips.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://mythorath.com/classroom-kit/"><meta property="og:url" content="https://mythorath.com/classroom-kit/">
+<link rel="icon" type="image/svg+xml" href="../assets/spark.svg">
+<link rel="stylesheet" href="../layout.css">
+<link rel="stylesheet" href="style.css"><script defer src="../vendor/jspdf/jspdf.umd.min.js"></script><script defer src="tool.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="mh-top"><div class="mh-wrap mh-row">
+  <a class="mh-logo" href="../index.html"><img src="../assets/spark.svg" alt="" width="32" height="32">mythorath</a>
+  <div class="mh-links" role="navigation" aria-label="Main">
+    <a href="../index.html#tools">All tools</a><a href="../about/index.html">About</a><a href="../privacy/index.html">Privacy</a>
+  </div>
+</div></div>
+<main id="main" class="mh-wrap mh-app">
+<div class="mh-trail"><a href="../index.html#tools">← All tools</a>
+      <span>Classroom</span></div><div class="mh-heading">
+      <h1>Classroom name kit<span>.</span></h1><p>Turn a list of names into desk tents, labels, badges and tracing strips.</p></div><section id="kit" aria-label="Name kit editor">
+  <div class="kit-form">
+    <div class="kit-label"><label for="roster">Student names</label><button id="example" type="button">Use example</button></div>
+    <p class="kit-hint" id="instructions">One per line. Paste a column or enter a single name.</p>
+    <textarea aria-describedby="instructions" id="roster" rows="6" autocomplete="off" spellcheck="false" placeholder="Type or paste names here"></textarea>
+    <div class="kit-between"><span id="nameCount" aria-live="polite"></span><button type="button" id="erase">Clear names</button></div>
+    <div class="kit-pair">
+      <label>Class or room <span>(optional)</span><input type="text" id="room" placeholder="Room 12" autocomplete="off" maxlength="36"></label>
+      <label>Paper size<select id="stock"><option value="letter">US Letter</option><option value="a4">A4</option></select></label>
+    </div>
+    <fieldset class="kit-palette"><legend>Ink color</legend>
+      <label><input type="radio" name="tone" value="blue" checked><i></i>Blue</label>
+      <label><input type="radio" name="tone" value="green"><i></i>Green</label>
+      <label><input type="radio" name="tone" value="mono"><i></i>Black</label>
+    </fieldset>
+    <div class="kit-actions">
+      <button id="downloadOne" type="button">Save this PDF</button>
+      <button id="downloadAll" type="button">Save class PDF</button>
+    </div>
+    <button id="printKit" type="button">Print this student</button>
+    <div role="status" id="kitStatus"></div>
+    <p class="kit-hint">Names stay in this tab. Keep your original roster if you need to reprint later.</p>
+  </div>
+  <div class="kit-preview">
+    <div class="kit-between">
+      <button type="button" id="backStudent" aria-label="Previous student">←</button>
+      <select id="student" aria-label="Preview student"></select>
+      <button type="button" id="nextStudent" aria-label="Next student">→</button>
+    </div>
+    <canvas id="kitPaper" aria-label="One-page classroom kit preview"></canvas>
+    <p id="kitDimensions"></p>
+  </div>
+</section>
+<section class="kit-guide">
+  <h2>One sheet per student</h2>
+  <p>Print at actual size. Cut along the solid outside edges, then fold the desk tent on the dashed line so both sides face out. The other pieces are a cubby label, a folder label, a name badge and a handwriting strip.</p>
+  <p>For a new arrival or spelling correction, pick that student above the preview and save just their page. Check long names and special characters in the preview before printing the class set.</p>
+</section>
+
+      <noscript>Please enable JavaScript to use this tool locally.</noscript>
+</main>
+<div class="mh-wrap">
+<div class="mh-more"><strong>More tools</strong><a href="../screenshot-stitcher/index.html">Screenshot stitcher</a> <a href="../cut-planner/index.html">Lumber cut planner</a> <a href="../mini-print-maker/index.html">Mini print maker</a> <a href="../chore-planner/index.html">Chore planner</a></div>
+<div class="mh-foot" role="contentinfo"><span>Mythorath <span aria-hidden="true">✳</span> Free tools for everyday jobs.</span>
+<div class="mh-links"><a href="../about/index.html">About</a><a href="../privacy/index.html">Privacy</a><a href="../terms/index.html">Terms</a></div></div>
+</div>
+</body>
+</html>

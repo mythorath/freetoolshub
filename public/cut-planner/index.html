@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; img-src 'self' data: blob: file:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; font-src 'self' file:; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Lumber cut planner · Mythorath</title>
+<meta name="description" content="Plan straight cuts, use leftover wood and see which boards to buy.">
+<meta property="og:title" content="Lumber cut planner · Mythorath">
+<meta property="og:description" content="Plan straight cuts, use leftover wood and see which boards to buy.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://mythorath.com/cut-planner/"><meta property="og:url" content="https://mythorath.com/cut-planner/">
+<link rel="icon" type="image/svg+xml" href="../assets/spark.svg">
+<link rel="stylesheet" href="../layout.css">
+<link rel="stylesheet" href="style.css"><script defer src="tool.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="mh-top"><div class="mh-wrap mh-row">
+  <a class="mh-logo" href="../index.html"><img src="../assets/spark.svg" alt="" width="32" height="32">mythorath</a>
+  <div class="mh-links" role="navigation" aria-label="Main">
+    <a href="../index.html#tools">All tools</a><a href="../about/index.html">About</a><a href="../privacy/index.html">Privacy</a>
+  </div>
+</div></div>
+<main id="main" class="mh-wrap mh-app">
+<div class="mh-trail"><a href="../index.html#tools">← All tools</a>
+      <span>Workshop</span></div><div class="mh-heading">
+      <h1>Lumber cut planner<span>.</span></h1><p>Plan straight cuts, use leftover wood and see which boards to buy.</p></div><section class="lumber" aria-label="Lumber cut planner">
+  <div class="lc-top lc-screen">
+    <div class="lc-current"><strong id="lc-mode">Example project · Small bookcase</strong><a id="lc-jump" href="#lc-results">View plan ↓</a></div>
+    <div>
+      <button id="lc-start" type="button">Start empty</button>
+      <button id="lc-example" type="button" hidden>Load example</button>
+      <button id="lc-undo" type="button" disabled>Undo</button>
+      <button id="lc-open" type="button">Open file</button>
+      <button id="lc-save" type="button">Save project</button>
+      <input id="lc-import" type="file" accept=".json,application/json" hidden>
+    </div>
+  </div>
+  <p id="lc-message" role="alert" hidden></p>
+  <div class="lc-grid">
+    <section class="lc-inputs lc-screen" aria-label="Materials and measurements">
+      <div class="lc-controls">
+        <label>Measure in
+          <select id="lc-unit"><option value="in">Inches</option><option value="mm">Millimeters</option></select>
+        </label>
+        <label>Blade width <span>(kerf)</span>
+          <input id="lc-kerf" type="text" maxlength="28" autocomplete="off" aria-describedby="lc-hint">
+        </label>
+      </div>
+      <p id="lc-hint" class="lc-note"></p>
+      <section>
+        <div class="lc-heading"><h2>Pieces still needed</h2><button data-add="parts" type="button">+ Piece</button></div>
+        <div class="lc-fields lc-labels" aria-hidden="true"><span>Length</span><span>Qty</span><span>Name (optional)</span></div>
+        <div id="lc-parts"></div>
+      </section>
+      <section>
+        <div class="lc-heading"><h2>Boards at the store</h2><button data-add="stock" type="button">+ Board</button></div>
+        <div class="lc-fields lc-cost lc-labels" aria-hidden="true"><span>Length</span><span>Price ($)</span><span>Available</span></div>
+        <div id="lc-stock"></div>
+        <p class="lc-note">Price per board. Leave availability blank for unlimited, or enter 0 if sold out.</p>
+      </section>
+      <section>
+        <div class="lc-heading"><h2>Boards you own</h2><button data-add="own" type="button">+ Offcut</button></div>
+        <div id="lc-own"></div>
+        <p class="lc-note">Use the same width and thickness throughout. Include only usable lengths after trimming ends.</p>
+      </section>
+    </section>
+    <section id="lc-results" aria-label="Your cut plan">
+      <p id="lc-status" role="status" class="lc-sr"></p>
+      <div id="lc-error" role="alert" hidden></div>
+      <div id="lc-plan"></div>
+      <div id="lc-finished"></div>
+    </section>
+  </div>
+  <details class="lc-help lc-screen">
+    <summary>How the planner handles cuts and costs</summary>
+    <p>Enter one kind of straight stock at a time. The planner tries several ways to pack the pieces and searches more arrangements on small jobs. It picks the lowest purchase cost it finds, favoring less unused material on ties. It may miss a better arrangement, especially with limited quantities.</p>
+    <p>Each cut consumes the full blade width except where a piece ends exactly at the board end. A gap smaller than the blade width is treated as unusable for a separate cut. Diagrams use a thin line for each cut. Use the listed dimensions for measurements.</p>
+    <p>Pin the project cost before changing prices or availability. Finishing a board moves its pieces into the completed list and reduces available stock. Record a measured offcut to use it again. Finished costs stay in the project total. Save a project file to pick up later on any device.</p>
+  </details>
+</section>
+
+      <noscript>Please enable JavaScript to use this tool locally.</noscript>
+</main>
+<div class="mh-wrap">
+<div class="mh-more"><strong>More tools</strong><a href="../mini-print-maker/index.html">Mini print maker</a> <a href="../chore-planner/index.html">Chore planner</a> <a href="../classroom-kit/index.html">Classroom name kit</a> <a href="../screenshot-stitcher/index.html">Screenshot stitcher</a></div>
+<div class="mh-foot" role="contentinfo"><span>Mythorath <span aria-hidden="true">✳</span> Free tools for everyday jobs.</span>
+<div class="mh-links"><a href="../about/index.html">About</a><a href="../privacy/index.html">Privacy</a><a href="../terms/index.html">Terms</a></div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; img-src 'self' data: blob: file:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; font-src 'self' file:; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Screenshot stitcher · Mythorath</title>
+<meta name="description" content="Join overlapping screenshots and choose where your PDF pages break.">
+<meta property="og:title" content="Screenshot stitcher · Mythorath">
+<meta property="og:description" content="Join overlapping screenshots and choose where your PDF pages break.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://mythorath.com/screenshot-stitcher/"><meta property="og:url" content="https://mythorath.com/screenshot-stitcher/">
+<link rel="icon" type="image/svg+xml" href="../assets/spark.svg">
+<link rel="stylesheet" href="../layout.css">
+<link rel="stylesheet" href="style.css"><script defer src="../vendor/jspdf/jspdf.umd.min.js"></script><script defer src="tool.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="mh-top"><div class="mh-wrap mh-row">
+  <a class="mh-logo" href="../index.html"><img src="../assets/spark.svg" alt="" width="32" height="32">mythorath</a>
+  <div class="mh-links" role="navigation" aria-label="Main">
+    <a href="../index.html#tools">All tools</a><a href="../about/index.html">About</a><a href="../privacy/index.html">Privacy</a>
+  </div>
+</div></div>
+<main id="main" class="mh-wrap mh-app">
+<div class="mh-trail"><a href="../index.html#tools">← All tools</a>
+      <span>Photos</span></div><div class="mh-heading">
+      <h1>Screenshot stitcher<span>.</span></h1><p>Join overlapping screenshots and choose where your PDF pages break.</p></div><section class="stitch" aria-label="Screenshot editor">
+  <input id="st-files" type="file" accept="image/png,image/jpeg,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
+  <fieldset id="st-work">
+    <legend class="st-sr">Screenshots and output settings</legend>
+    <div class="st-grid">
+      <div class="st-inputs">
+        <div class="st-drop" id="st-drop">
+          <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="11" width="30" height="31" rx="5" fill="white"/>
+            <path d="m7 34 10-11 6 6 4-4 8 8M15 18h.2M37 4v14m-7-7h14"/>
+          </svg>
+          <h2>Drop screenshots here</h2>
+          <p>Start at the top of the conversation. Leave a few lines in common between shots.</p>
+          <button type="button" id="st-pick" class="st-primary">Choose screenshots</button>
+          <small>PNG, JPG or WebP · You can paste images, too.</small>
+        </div>
+        <div id="st-loaded" hidden>
+          <div class="st-row">
+            <h2 id="st-count">Screenshots</h2>
+            <div class="st-links"><button type="button" id="st-add">+ Add</button><button type="button" id="st-clear">Clear</button></div>
+          </div>
+          <ol id="st-list" aria-label="Screenshot order"></ol>
+          <div class="st-card" id="st-seams">
+            <div class="st-row">
+              <label for="st-join">Check a join</label>
+              <select id="st-join"></select>
+            </div>
+            <p id="st-match" role="status"></p>
+            <div class="st-trim">
+              <label for="st-bottom">Trim end of first shot</label>
+              <input type="range" min="0" id="st-bottom">
+              <input type="number" min="0" id="st-bottom-n" aria-label="Pixels to trim from first shot">
+            </div>
+            <div class="st-trim">
+              <label for="st-top">Trim start of next shot</label>
+              <input type="range" min="0" id="st-top">
+              <input type="number" min="0" id="st-top-n" aria-label="Pixels to trim from next shot">
+            </div>
+            <div class="st-links"><button type="button" id="st-auto">Find overlap</button><button type="button" id="st-undo">Keep both in full</button></div>
+          </div>
+          <div class="st-card">
+            <div class="st-row">
+              <label for="st-size">PDF paper</label>
+              <select id="st-size"><option value="letter">US Letter</option><option value="a4">A4</option></select>
+            </div>
+            <div id="st-pages">
+              <div class="st-row">
+                <label for="st-break">Page break</label>
+                <select id="st-break"></select>
+              </div>
+              <div class="st-trim">
+                <label for="st-line">End page at pixel</label>
+                <input type="range" id="st-line">
+                <input type="number" id="st-line-n" aria-label="End page at pixel">
+              </div>
+              <p>Move the blue line above a message. Later pages reflow automatically.</p>
+              <div class="st-links"><button type="button" id="st-reset">Reset page breaks</button></div>
+            </div>
+            <p id="st-page-count"></p>
+          </div>
+          <div class="st-actions">
+            <button type="button" id="st-png" class="st-secondary">Save PNG</button>
+            <button type="button" id="st-pdf" class="st-primary">Save PDF</button>
+          </div>
+          <p id="st-output"></p>
+        </div>
+        <div id="st-error" role="alert"></div>
+        <p id="st-status" role="status"></p>
+      </div>
+      <div class="st-board">
+        <div class="st-row st-head">
+          <span id="st-title">Example join</span><span id="st-dims">Two screenshots</span>
+        </div>
+        <div id="st-example">
+          <svg viewBox="0 0 348 296" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#fdfdfb" stroke="#b9c8c9">
+              <rect x="45" y="14" width="227" height="147" rx="14" />
+              <rect x="76" y="139" width="227" height="144" rx="14"/>
+            </g>
+            <circle cx="67" cy="37" r="7" fill="#ef9461"/>
+            <circle cx="98" cy="227" r="7" fill="#ef9461"/>
+            <g stroke-linecap="round" stroke-width="6" stroke="#b3c0c9">
+              <path d="M84 33h61M84 44h95M114 225h65M114 236h120"/>
+            </g>
+            <g fill="#254ad9">
+              <rect x="121" y="65" width="133" height="47" rx="10"/>
+              <rect x="153" y="156" width="133" height="47" rx="10" opacity=".82"/>
+            </g>
+            <g stroke-linecap="round" stroke-width="5" stroke="#fff">
+              <path d="M135 81h94M135 94h65M167 172h94M167 185h65"/>
+            </g>
+            <path d="M29 125h250a8 8 0 0 1 8 8v4" fill="none" stroke="#b55e22" stroke-width="2" stroke-dasharray="5 5"/>
+            <g fill="#ffe17d" stroke="#b55e22"><circle cx="30" cy="125" r="6"/><circle cx="286" cy="136" r="6"/></g>
+            <path d="M309 75c28 26 24 73 3 89m-2-17 1 19 17-5" fill="none" stroke="#254ad9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="m48 192 3 11 11 3-11 3-3 11-3-11-11-3 11-3Z" fill="#254ad9"/>
+          </svg>
+          <p>The repeated message appears once in the finished image.</p>
+        </div>
+        <div id="st-preview" hidden>
+          <div class="st-tabs" role="group" aria-label="Preview guides">
+            <button type="button" id="st-show-joins" aria-pressed="true">Joins</button>
+            <button type="button" id="st-show-breaks" aria-pressed="false">PDF breaks</button>
+            <button type="button" id="st-hide" aria-pressed="false">No guides</button>
+          </div>
+          <div id="st-scroll" tabindex="0" role="region" aria-label="Scrollable stitched preview">
+            <div id="st-image"><div id="st-stack"></div><div id="st-guides" aria-hidden="true"></div></div>
+          </div>
+          <p id="st-guide-note">Guide lines stay out of your downloads.</p>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+  <noscript>Enable JavaScript to combine screenshots on this device.</noscript>
+</section>
+
+      <noscript>Please enable JavaScript to use this tool locally.</noscript>
+</main>
+<div class="mh-wrap">
+<div class="mh-more"><strong>More tools</strong><a href="../mini-print-maker/index.html">Mini print maker</a> <a href="../cut-planner/index.html">Lumber cut planner</a> <a href="../chore-planner/index.html">Chore planner</a> <a href="../classroom-kit/index.html">Classroom name kit</a></div>
+<div class="mh-foot" role="contentinfo"><span>Mythorath <span aria-hidden="true">✳</span> Free tools for everyday jobs.</span>
+<div class="mh-links"><a href="../about/index.html">About</a><a href="../privacy/index.html">Privacy</a><a href="../terms/index.html">Terms</a></div></div>
+</div>
+</body>
+</html>

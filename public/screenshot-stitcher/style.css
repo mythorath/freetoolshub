@@ -1,0 +1,94 @@
+.stitch{--st-border:#cbd4d3;--st-soft:#e6eeec;--st-burn:#9c4019}
+.stitch [hidden]{display:none!important}
+.stitch .st-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.stitch #st-work{padding:0;border:none;margin:0;min-width:0}
+.stitch .st-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(20px,4vw,58px);align-items:start}
+.stitch :is(p,h2,ol){margin:0}
+.stitch h2{font-size:clamp(20px,2vw,24px);letter-spacing:-.8px;line-height:1.2}
+.stitch p,.stitch small{font-size:14px;color:var(--muted);line-height:1.52}
+.stitch button,.stitch select,.stitch input{color:var(--ink);font:inherit;background:white}
+.stitch button{border:0;border-radius:9px;cursor:pointer;font-weight:670;line-height:1.3;padding:10px}
+.stitch button:hover:enabled{background:#eef1ff;color:var(--blue)}
+.stitch button:disabled{opacity:.4;cursor:default}
+.stitch :is(select,input):not([type="range"]){padding:7px 8px;border:1px solid var(--st-border);border-radius:8px;font-size:15px}
+.stitch :is(button,select,input,#st-scroll):focus-visible{outline:3px solid #b85f21;outline-offset:2px}
+.stitch :is(.st-primary,.st-secondary){font-size:16px;padding:14px 20px;border:1px solid var(--st-border)}
+.stitch .st-primary{background:var(--blue);color:white;border-color:var(--blue)}
+.stitch .st-primary:hover:enabled{background:#1a36b5;color:white}
+.stitch .st-drop{min-height:405px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 20px;background:white;border:2px dashed var(--st-border);border-radius:20px;gap:13px}
+.stitch .st-drop p{font-size:16px;max-width:34ch}
+.stitch .st-drop svg{color:var(--blue)}
+.stitch .st-drop button{margin:10px 0 0}
+.stitch.st-drag .st-inputs{outline:3px dashed var(--blue);outline-offset:5px;border-radius:14px}
+.stitch .st-row,.stitch .st-links,.stitch .st-tabs,.stitch .st-actions,.stitch .st-file{display:flex;align-items:center;gap:8px}
+.stitch .st-row{justify-content:space-between}
+.stitch .st-row label{font-size:16px;font-weight:720}
+.stitch .st-links{flex-wrap:wrap}
+.stitch .st-links button{background:none;font-size:14px;color:var(--blue);padding:9px 3px}
+.stitch .st-links button:hover:enabled{text-decoration:underline;background:none}
+.stitch #st-clear{color:var(--muted)}
+.stitch #st-list{max-height:217px;overflow-y:auto;list-style:none;padding:0 3px 0 0;margin-top:8px}
+.stitch .st-file{border-top:1px solid var(--line);padding:10px 0;gap:5px}
+.stitch .st-file img{width:32px;height:46px;border-radius:4px;object-fit:cover;object-position:top;border:1px solid var(--line)}
+.stitch .st-file div{flex:1;min-width:0;margin-left:4px;font-size:14px;font-weight:650}
+.stitch .st-file span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stitch .st-file small{font-size:12px;font-weight:480}
+.stitch .st-file button{width:36px;height:38px;padding:0;font-size:18px;border:1px solid var(--line)}
+.stitch .st-card{margin-top:14px;padding:16px 18px 12px;border:1px solid var(--line);border-radius:15px;background:white}
+.stitch #st-match,.stitch #st-page-count,.stitch #st-pages{margin-top:9px}
+.stitch .st-trim{display:grid;grid-template-columns:1fr 86px;column-gap:14px;align-items:center;margin:11px 0 4px}
+.stitch .st-trim label{grid-column:1/-1;font-weight:610;font-size:14px}
+.stitch input[type=range]{width:100%;min-width:0;accent-color:var(--blue);margin:4px 0;height:28px;cursor:pointer}
+.stitch #st-seams input[type=range]{accent-color:var(--st-burn)}
+.stitch .st-trim input[type=number]{width:100%;font-variant-numeric:tabular-nums}
+.stitch #st-pages p{margin-top:9px}
+.stitch .st-actions{display:grid;grid-template-columns:1fr 1fr;margin:16px 0 10px}
+.stitch #st-status:not(:empty){margin-top:14px;color:var(--ink);font-size:15px}
+.stitch #st-error:not(:empty){margin-top:14px;padding:12px 16px;border-radius:9px;background:#fff2db;color:#803514;font-size:14px;overflow-wrap:anywhere}
+.stitch .st-board{min-width:0;background:radial-gradient(#bdcdc9 .8px,transparent .9px) 0 0/15px 15px,var(--st-soft);border-radius:20px;padding:20px;position:sticky;top:16px}
+.stitch .st-head{font-size:12px;letter-spacing:1px;line-height:1.4;font-weight:720;text-transform:uppercase;color:#364e48}
+.stitch #st-example{display:grid;place-items:center;text-align:center;gap:8px}
+.stitch #st-example svg{display:block;max-width:350px;width:100%}
+.stitch #st-example p,.stitch #st-guide-note{font-size:14px;max-width:37ch;margin:auto;color:#354f4a;text-align:center}
+.stitch .st-tabs{gap:5px;margin:13px 0}
+.stitch .st-tabs button{min-width:0;flex:1;font-size:14px;padding:10px 2px;color:#2d4641;border:1px solid var(--st-border)}
+.stitch .st-tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stitch #st-scroll{overflow:auto;max-height:clamp(320px,61vh,670px);padding:7px 8px;margin:0 -5px 9px}
+.stitch #st-image{position:relative;width:100%;box-shadow:0 3px 9px #122f3021;background:#fff}
+.stitch #st-stack>div{overflow:hidden;position:relative;width:100%}
+.stitch #st-stack img{display:block;position:absolute;left:0;width:100%;max-height:none;max-width:none}
+.stitch #st-guides{position:absolute;inset:0;pointer-events:none}
+.stitch .st-guide{position:absolute;width:100%;left:0;transform:translateY(-.5px);box-shadow:0 -1px #fff,0 1px #fff;border-top:2px dashed var(--st-burn)}
+.stitch .st-guide.st-page{border-color:var(--blue)}
+.stitch .st-guide.st-chosen{border-top-style:solid}
+.stitch .st-guide span{position:absolute;left:-5px;top:0;transform:translateY(-50%);background:var(--st-burn);color:white;border-radius:4px;min-width:24px;text-align:center;font-size:12px;line-height:1.8;padding:0 4px;font-weight:700}
+.stitch .st-guide.st-page span{background:var(--blue)}
+@media(max-width:800px){
+ .stitch .st-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+ .stitch .st-drop{min-height:0;padding:30px 20px}
+ .stitch .st-board{position:static;padding:16px}
+ .stitch #st-scroll{max-height:56vh}
+ .stitch #st-list{max-height:174px}
+ .stitch .st-card{padding:14px}
+ .stitch .st-file button{width:37px;height:40px}
+ .stitch .st-actions button{padding:13px 4px}
+ .stitch .st-head{font-size:11px}
+ .stitch .st-trim input[type=number]{font-size:16px}
+}
+@media(max-width:400px){
+ .stitch .st-tabs button{font-size:12px}
+ .stitch .st-row label{font-size:15px}
+ .stitch .st-card{padding:11px}
+ .stitch .st-file button{width:33px}
+ .stitch #st-count{font-size:18px}
+ .stitch .st-head{letter-spacing:.5px}
+}
+/* Keep the seam in view while the user moves either slider on a phone. */
+@media(max-width:800px) and (min-height:580px){
+ .stitch .st-board:has(#st-preview:not([hidden])){order:-1;position:sticky;top:5px;z-index:2;padding:10px 14px;border:1px solid var(--st-border);border-radius:14px}
+ .stitch .st-board:has(#st-preview:not([hidden])) .st-head{display:none}
+ .stitch .st-tabs{margin:0 0 4px}
+ .stitch #st-scroll{max-height:27vh;margin-bottom:2px}
+ .stitch #st-guide-note{font-size:12px}
+ .stitch .st-inputs :is(button,input,select){scroll-margin-top:calc(27vh + 120px)}
+}

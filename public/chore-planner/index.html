@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; img-src 'self' data: blob: file:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; font-src 'self' file:; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Chore planner · Mythorath</title>
+<meta name="description" content="Share chores fairly, even when shifts change. Print a schedule for the week.">
+<meta property="og:title" content="Chore planner · Mythorath">
+<meta property="og:description" content="Share chores fairly, even when shifts change. Print a schedule for the week.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://mythorath.com/chore-planner/"><meta property="og:url" content="https://mythorath.com/chore-planner/">
+<link rel="icon" type="image/svg+xml" href="../assets/spark.svg">
+<link rel="stylesheet" href="../layout.css">
+<link rel="stylesheet" href="style.css"><script defer src="tool.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="mh-top"><div class="mh-wrap mh-row">
+  <a class="mh-logo" href="../index.html"><img src="../assets/spark.svg" alt="" width="32" height="32">mythorath</a>
+  <div class="mh-links" role="navigation" aria-label="Main">
+    <a href="../index.html#tools">All tools</a><a href="../about/index.html">About</a><a href="../privacy/index.html">Privacy</a>
+  </div>
+</div></div>
+<main id="main" class="mh-wrap mh-app">
+<div class="mh-trail"><a href="../index.html#tools">← All tools</a>
+      <span>Home</span></div><div class="mh-heading">
+      <h1>Chore planner<span>.</span></h1><p>Share chores fairly, even when shifts change. Print a schedule for the week.</p></div><section class="chores" aria-label="Weekly chore planner">
+  <div class="ch-tools">
+    <div class="ch-nav">
+      <label for="ch-start">Week of</label>
+      <div class="ch-picker">
+        <button type="button" id="ch-prev" aria-label="Previous week" title="Previous week">‹</button>
+        <input type="date" id="ch-start" required min="1900-01-01" max="9998-12-31">
+        <button type="button" id="ch-next" aria-label="Next week" title="Next week">›</button>
+      </div>
+      <button type="button" id="ch-today" class="ch-text">Today</button>
+    </div>
+    <div class="ch-buttons">
+      <button type="button" id="ch-save" title="Download this plan as a JSON file">Save plan</button>
+      <button type="button" id="ch-open">Open plan</button>
+      <input type="file" id="ch-file" accept=".json,application/json" hidden>
+      <button type="button" id="ch-print" class="ch-primary">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg> Print
+      </button>
+    </div>
+  </div>
+  <div class="ch-note">
+    <span id="ch-hint">Try the example or start empty. Save a plan file to use it again next week.</span>
+    <button type="button" class="ch-text" id="ch-reset">Start empty</button>
+  </div>
+  <p id="ch-alert" role="alert" hidden></p>
+  <div class="ch-mains">
+    <section class="ch-editor" aria-label="Set up chores">
+      <div role="group" aria-label="Edit people or chores" class="ch-tabs">
+        <button type="button" aria-pressed="true" id="ch-people" aria-controls="ch-setup">People <span id="ch-people-count"></span></button>
+        <button type="button" aria-pressed="false" id="ch-jobs" aria-controls="ch-setup">Chores <span id="ch-jobs-count"></span></button>
+        <a class="ch-jump" href="#ch-schedule">Schedule ↓</a>
+      </div>
+      <div id="ch-setup">
+        <div id="ch-availability">
+          <label for="ch-scope">Change availability</label>
+          <select id="ch-scope">
+            <option value="once">This week only</option>
+            <option value="weekly">Every week</option>
+            <option value="alternate">Every other week</option>
+          </select>
+          <p id="ch-scope-hint"></p>
+        </div>
+        <p id="ch-task-hint" hidden>Choose the days each chore repeats every week. Mark unpopular jobs as hard to share those turns fairly.</p>
+        <div id="ch-list"></div>
+        <button type="button" id="ch-add">+ Add person</button>
+      </div>
+    </section>
+    <section class="ch-sheet" aria-labelledby="ch-schedule">
+      <div class="ch-title">
+        <div><h2 id="ch-schedule" tabindex="-1"></h2><p id="ch-summary"></p></div>
+        <button type="button" id="ch-mix" title="Change the rotation while keeping pins in place">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2m0-6v6h-6M20 12a8 8 0 0 1-14 5l-2-2m0 6v-6h6"/></svg> Rotate
+        </button>
+      </div>
+      <div id="ch-totals" aria-label="Workload by person"></div>
+      <div id="ch-problem" role="status" hidden></div>
+      <p id="ch-tip">Choose a name to pin a chore. The rest rebalance automatically.</p>
+      <div id="ch-board"></div>
+      <a class="ch-jump" href="#ch-people">Edit people &amp; chores ↑</a>
+    </section>
+  </div>
+  <details class="ch-help">
+    <summary>About rotations, pins &amp; saved plans</summary>
+    <p>Every week runs Monday to Sunday. The planner counts available pinned assignments first, then assigns hard chores and tasks with fewer available helpers. It favors fewer hard turns, lower total minutes and a lighter day. Ties rotate by week. Rotate changes who gets first pick in a tie. Equal workloads may be impossible.</p>
+    <p>Availability can follow a weekly or alternating shift. A one-week change replaces that week’s days for the person. Use their reset link to return to the repeating shift. Editing the repeating pattern keeps exceptions in other weeks.</p>
+    <p>Names and chores are shared across all weeks. Changes recalculate earlier weeks too. Pins stay with their date. If a pinned person becomes unavailable, assign someone else or return the chore to Auto. Pausing a chore by turning off all days hides it until you turn a day back on.</p>
+    <p>Save plan downloads a JSON file with names, schedules and pins. Open plan restores it on this or another device. Keep the file private. Closing or reloading this page clears unsaved changes. To keep a permanent record, print a week or choose Save as PDF in the print dialog.</p>
+  </details>
+</section>
+
+      <noscript>Please enable JavaScript to use this tool locally.</noscript>
+</main>
+<div class="mh-wrap">
+<div class="mh-more"><strong>More tools</strong><a href="../classroom-kit/index.html">Classroom name kit</a> <a href="../screenshot-stitcher/index.html">Screenshot stitcher</a> <a href="../cut-planner/index.html">Lumber cut planner</a> <a href="../mini-print-maker/index.html">Mini print maker</a></div>
+<div class="mh-foot" role="contentinfo"><span>Mythorath <span aria-hidden="true">✳</span> Free tools for everyday jobs.</span>
+<div class="mh-links"><a href="../about/index.html">About</a><a href="../privacy/index.html">Privacy</a><a href="../terms/index.html">Terms</a></div></div>
+</div>
+</body>
+</html>
